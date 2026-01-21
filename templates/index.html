@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Steganography</title>
+</head>
+<body>
+
+<h2>Image Steganography (128×128 Grayscale)</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required><br><br>
+    <input type="text" name="char" maxlength="1" placeholder="Enter character"><br><br>
+
+    <button type="submit" name="hide">Hide Character</button>
+    <button type="submit" name="extract">Extract Character</button>
+</form>
+
+<hr>
+
+{% if uploaded_image %}
+    <h3>Uploaded Image</h3>
+    <img src="{{ uploaded_image }}" width="200">
+{% endif %}
+
+{% if stego_image %}
+    <h3>Stego Image (Character Hidden)</h3>
+    <img src="{{ stego_image }}" width="200">
+{% endif %}
+
+{% if hidden_char %}
+    <p><b>Hidden Character:</b> {{ hidden_char }}</p>
+{% endif %}
+
+{% if extracted_char %}
+    <p><b>Extracted Character:</b> {{ extracted_char }}</p>
+{% endif %}
+
+</body>
+</html>
